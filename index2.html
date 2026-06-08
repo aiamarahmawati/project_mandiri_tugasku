@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tugasku</title>
+    <!-- Hubungkan ke file CSS kita -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <div class="container">
+
+      <!-- ===== HEADER ===== -->
+      <header>
+        <h1>📋 Tugasku</h1>
+        <p>Catat, kelola, dan selesaikan tugasmu!</p>
+      </header>
+
+      <!-- ===== FORM TAMBAH TUGAS ===== -->
+      <div class="form-card">
+        <h2>Tambah Tugas Baru</h2>
+
+        <!-- Pesan error: muncul kalau judul kosong -->
+        <p class="pesan-error" id="pesanError">⚠️ Judul tugas tidak boleh kosong!</p>
+
+        <input
+          type="text"
+          id="judulTugas"
+          placeholder="Judul tugas . . ."
+        />
+
+        <textarea
+          id="deskripsiTugas"
+          placeholder="Deskripsi tugas (opsional) . . ."
+        ></textarea>
+
+        <input
+          type="date"
+          id="tanggalTugas"
+        />
+
+        <button id="tombolTambah">+ Tambah Tugas</button>
+      </div>
+
+      <!-- ===== FILTER ===== -->
+      <div class="filter-bar">
+        <button class="btn-filter aktif" data-filter="semua">Semua</button>
+        <button class="btn-filter" data-filter="aktif">Aktif</button>
+        <button class="btn-filter" data-filter="selesai">Selesai</button>
+      </div>
+
+      <!-- ===== DAFTAR TUGAS ===== -->
+      <!-- Isi dari elemen ini akan diisi otomatis oleh JavaScript -->
+      <ul id="daftarTugas"></ul>
+
+    </div>
+
+    <!-- Hubungkan ke file JavaScript kita (diletakkan di bawah agar HTML sudah siap dulu) -->
+    <script src="script.js"></script>
+  </body>
+</html>

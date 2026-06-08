@@ -1,0 +1,315 @@
+/* =============================================
+   TUGASKU - style.css
+   Semua tampilan visual ada di sini
+   ============================================= */
+ 
+/* --- Import font dari Google Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+ 
+/* --- CSS Variables: warna utama aplikasi --- */
+:root {
+  --hijau: #2ecc71;
+  --hijau-tua: #27ae60;
+  --merah: #e74c3c;
+  --kuning: #f39c12;
+  --abu: #f4f7f6;
+  --putih: #ffffff;
+  --teks: #2d3748;
+  --teks-muted: #718096;
+  --border: #e2e8f0;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+ 
+/* --- Reset & Base --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+ 
+body {
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+  background-color: var(--abu);
+  color: var(--teks);
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+ 
+/* --- Container utama --- */
+.container {
+  max-width: 540px;
+  margin: 0 auto;
+}
+ 
+/* --- Header --- */
+header {
+  margin-bottom: 28px;
+}
+ 
+header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--teks);
+}
+ 
+header p {
+  font-size: 14px;
+  color: var(--teks-muted);
+  margin-top: 4px;
+}
+ 
+/* --- Form Card --- */
+.form-card {
+  background: var(--putih);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+ 
+.form-card h2 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  color: var(--teks-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+ 
+/* --- Input fields --- */
+input[type="text"],
+input[type="date"],
+textarea {
+  width: 100%;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--teks);
+  transition: border-color 0.2s;
+  background: #fafafa;
+}
+ 
+input[type="text"]:focus,
+input[type="date"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--hijau);
+  background: var(--putih);
+}
+ 
+textarea {
+  resize: vertical;
+  min-height: 72px;
+}
+ 
+/* --- Tombol Tambah --- */
+#tombolTambah {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--hijau);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+ 
+#tombolTambah:hover {
+  background-color: var(--hijau-tua);
+}
+ 
+#tombolTambah:active {
+  transform: scale(0.98);
+}
+ 
+/* --- Pesan error validasi --- */
+.pesan-error {
+  color: var(--merah);
+  font-size: 13px;
+  margin-bottom: 10px;
+  display: none; /* awalnya disembunyikan */
+}
+ 
+/* --- Filter Buttons --- */
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+ 
+.btn-filter {
+  padding: 6px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  background: var(--putih);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--teks-muted);
+  transition: all 0.2s;
+}
+ 
+.btn-filter:hover {
+  border-color: var(--hijau);
+  color: var(--hijau);
+}
+ 
+.btn-filter.aktif {
+  background-color: var(--hijau);
+  border-color: var(--hijau);
+  color: white;
+}
+ 
+/* --- List Tugas --- */
+#daftarTugas {
+  list-style: none;
+  padding: 0;
+}
+ 
+/* --- Item Tugas --- */
+.tugas-item {
+  background: var(--putih);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 10px;
+  border-left: 4px solid var(--hijau);
+  box-shadow: var(--shadow);
+  transition: opacity 0.3s, transform 0.3s;
+  animation: masuk 0.3s ease;
+}
+ 
+/* Animasi saat item pertama kali muncul */
+@keyframes masuk {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+ 
+/* Tugas yang sudah selesai */
+.tugas-item.selesai {
+  opacity: 0.55;
+  border-left-color: #a0aec0;
+}
+ 
+.tugas-item.selesai .judul-tugas {
+  text-decoration: line-through;
+  color: var(--teks-muted);
+}
+ 
+/* Deadline mepet (kurang dari 2 hari) */
+.tugas-item.mepet {
+  border-left-color: var(--kuning);
+}
+ 
+/* Deadline sudah lewat */
+.tugas-item.terlambat {
+  border-left-color: var(--merah);
+}
+ 
+/* --- Header item tugas --- */
+.tugas-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 6px;
+}
+ 
+.judul-tugas {
+  font-weight: 600;
+  font-size: 15px;
+  flex: 1;
+}
+ 
+/* --- Badge deadline --- */
+.badge-deadline {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: #fff3cd;
+  color: var(--kuning);
+  white-space: nowrap;
+  margin-left: 10px;
+}
+ 
+.badge-deadline.terlambat {
+  background: #fde8e8;
+  color: var(--merah);
+}
+ 
+.badge-deadline.aman {
+  background: #e6f9f0;
+  color: var(--hijau-tua);
+}
+ 
+/* --- Deskripsi tugas --- */
+.deskripsi-tugas {
+  font-size: 13px;
+  color: var(--teks-muted);
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+ 
+/* --- Aksi (tombol selesai & hapus) --- */
+.tugas-aksi {
+  display: flex;
+  gap: 8px;
+}
+ 
+.btn-selesai,
+.btn-hapus {
+  padding: 5px 14px;
+  border-radius: 6px;
+  border: none;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+ 
+.btn-selesai {
+  background: #e6f9f0;
+  color: var(--hijau-tua);
+}
+ 
+.btn-selesai:hover {
+  background: var(--hijau);
+  color: white;
+}
+ 
+.btn-hapus {
+  background: #fde8e8;
+  color: var(--merah);
+}
+ 
+.btn-hapus:hover {
+  background: var(--merah);
+  color: white;
+}
+ 
+/* --- Kosong state --- */
+.kosong {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--teks-muted);
+  font-size: 14px;
+}
+ 
+.kosong span {
+  display: block;
+  font-size: 40px;
+  margin-bottom: 10px;
+}
